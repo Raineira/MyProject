@@ -1,0 +1,154 @@
+/* src/pages/Login.module.css */
+
+/* Sayfayı tam ekranda ortala; arka planı boş/şeffaf bırak */
+/* src/pages/Login.module.css */
+.page {
+  min-height: 100vh;     /* tüm ekran */
+  height: 100svh;        /* mobil adres çubuğu için güvenli yükseklik */
+  width: 100%;
+  display: grid;
+  place-items: center;    /* yatay + dikey merkez */
+  padding: 24px;
+  background: transparent;
+}
+
+
+/* Kart (form kutusu) */
+.card {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  padding: 24px;
+}
+
+/* Başlık & alt başlık */
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 20px;
+}
+
+/* Form düzeni */
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+/* Etiket + input grubu */
+.label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #374151;
+}
+
+/* Inputlar */
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fafafa;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.input:focus {
+  border-color: #6366f1;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(99,102,241,0.12);
+}
+
+/* Şifre alanı + göz butonu */
+.inputRow {
+  position: relative;
+}
+.eyeBtn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-size: 12px;
+  color: #6b7280;
+  padding: 4px;
+}
+.eyeBtn:hover { color: #4f46e5; }
+
+/* Hata mesajı */
+.error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Gönder butonu */
+.button {
+  height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.05s ease, opacity 0.2s, box-shadow 0.2s;
+}
+.button:hover {
+  opacity: 0.95;
+  box-shadow: 0 6px 18px rgba(99,102,241,0.35);
+}
+.button:active { transform: translateY(1px); }
+.button:disabled { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
+
+/* Alt satır (beni hatırla / link) */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #6b7280;
+}
+.link {
+  color: #6366f1;
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+
+/* Küçük ekran iyileştirme */
+@media (max-width: 400px) {
+  .card { padding: 20px; }
+  .title { font-size: 20px; }
+}
+
+/* Yazı ve imleç rengi: siyaha yakın */
+.input {
+  color: #111827;       /* metin */
+  caret-color: #111827; /* yazı imleci */
+}
+/* Placeholder rengi: gri */
+.input::placeholder {
+  color: #9ca3af;
+  opacity: 1;           /* bazı tarayıcılarda soluk olmasın */
+}
+/* Autofill (Chrome/Edge) beyaz yazı sorununu düzelt */
+.input:-webkit-autofill,
+.input:-webkit-autofill:hover,
+.input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111827;
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  box-shadow: 0 0 0 1000px #fff inset;
+}
+
+/* Form elemanlarını aydınlık şemada zorla (OS koyu temada olsa bile) */
+.card { color-scheme: light; }
